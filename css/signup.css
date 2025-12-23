@@ -1,0 +1,125 @@
+/* ===============================
+   SIGN UP PAGE – QUO
+   =============================== */
+
+/* Page background & centering */
+.signup-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #F6F7FF 0%, #FFFFFF 100%);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Card */
+.signup-card {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 42px 36px;
+    box-shadow: 0 30px 60px rgba(90, 58, 248, 0.15);
+}
+
+/* Title */
+.signup-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #1C1C57;
+    margin-bottom: 6px;
+}
+
+/* Subtitle */
+.signup-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #7A7A9D;
+    margin-bottom: 32px;
+}
+
+/* Form */
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Input wrapper */
+.signup-field {
+    width: 100%;
+}
+
+/* Inputs */
+.signup-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #E3E5F2;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.signup-input::placeholder {
+    color: #A0A3BD;
+}
+
+.signup-input:focus {
+    border-color: #5A3AF8;
+    box-shadow: 0 0 0 3px rgba(90, 58, 248, 0.15);
+}
+
+/* Button */
+.signup-button {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    border: none;
+    background: #5A3AF8;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.signup-button:hover {
+    background: #4A2FE0;
+}
+
+.signup-button:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.signup-footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 14px;
+    color: #7A7A9D;
+}
+
+/* Link */
+.signup-link {
+    color: #5A3AF8;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .signup-card {
+        padding: 32px 24px;
+        border-radius: 18px;
+    }
+
+    .signup-title {
+        font-size: 24px;
+    }
+}
