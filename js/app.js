@@ -2,7 +2,7 @@
     (function () {
         "use strict";
 
-        /* ---------- helpers ---------- */
+
         const $ = (sel, root = document) => root.querySelector(sel);
         const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -67,18 +67,18 @@
 
         const header = $(".header-container");
 
-        // video
+
         const videoModal = $("#videoModal");
         const videoFrame = $("#videoFrame");
         const videoCloseBtn = $(".video-modal__close", videoModal || document);
         const videoOverlay = $(".video-modal__overlay", videoModal || document);
         const heroBtn = $(".hero-block__button"); // "See how we works"
 
-        // map
+
         const mapFrame = $("#mapFrame");
         const countryTabsWrap = $(".country-tabs");
 
-        // testimonials
+
         const tText1 = $("#testimonial-text-1");
         const tText2 = $("#testimonial-text-2");
         const tName = $("#testimonial-name");
@@ -87,11 +87,11 @@
         const tNext = $("#testimonial-next");
         const testimonialSection = $(".testimonial");
 
-        // subscribe
+
         const subscribeForm = $(".subscribe__form");
         const subscribeInput = $(".subscribe__input");
 
-        // currency
+
         const sendAmountInput = $("#sendAmount");
         const receiveAmountEl = $("#receiveAmount");
         const currencyBlock = $(".quo-currency__card");
@@ -137,7 +137,7 @@
             if (!videoModal || !videoFrame) return;
             videoModal.classList.remove("is-open");
             videoModal.style.display = "none";
-            // stop video
+
             videoFrame.src = "";
             document.body.style.overflow = "";
         }
@@ -145,8 +145,9 @@
         function setupVideoModal() {
             if (!videoModal || !heroBtn) return;
 
-            // если у тебя другой ролик — просто поменяй ID
-            const YT = "https://www.youtube.com/embed/dQw4w9WgXcQ";
+
+            const YT = "https://www.youtube.com/embed/gAv-sIbipjk";
+
 
             on(heroBtn, "click", (e) => {
                 e.preventDefault();
@@ -271,7 +272,6 @@
                 startTestimonialAuto();
             });
 
-            // клавиши
             on(document, "keydown", (e) => {
                 const inView = testimonialSection.getBoundingClientRect().top < window.innerHeight &&
                     testimonialSection.getBoundingClientRect().bottom > 0;
@@ -318,7 +318,7 @@
         function setupSubscribe() {
             if (!subscribeForm || !subscribeInput) return;
 
-            // restore last email
+
             const saved = localStorage.getItem("quo_email");
             if (saved) subscribeInput.value = saved;
 
@@ -341,7 +341,7 @@
                 }
                 lastSubmitAt = now;
 
-                // имитация отправки
+
                 localStorage.setItem("quo_email", email);
 
                 subscribeInput.setAttribute("disabled", "disabled");
@@ -384,8 +384,7 @@
             { code: "CAD", name: "Canadian Dollar", flag: "./img/ca.png" },
         ];
 
-        // базовые курсы от USD (пример, без API)
-        // можно улучшить: "живые" имитации ниже.
+
         let baseRates = {
             USD: 1,
             GBP: 0.7485,
@@ -434,7 +433,7 @@
             const codeEl = $(".quo-currency__code", selectEl);
             const imgEl = $("img", selectEl);
 
-            // контейнер меню
+
             const menu = document.createElement("div");
             menu.className = "quo-dd";
             Object.assign(menu.style, {
@@ -450,7 +449,6 @@
                 display: "none",
             });
 
-            // элементы
             currencies.forEach((c) => {
                 const item = document.createElement("button");
                 item.type = "button";
@@ -492,13 +490,12 @@
                     menu.style.display = "none";
                     selectEl.setAttribute("aria-expanded", "false");
 
-                    // если выбрали одинаковые валюты — автоматически поменяем местами
                     if (state.from === state.to) {
                         const alt = currencies.find((x) => x.code !== chosen)?.code || "USD";
                         if (which === "from") state.to = alt;
                         else state.from = alt;
 
-                        // обновить второй селект в интерфейсе
+
                         const selects = $$(".quo-currency__select", currencyBlock);
                         const other = which === "from" ? selects[1] : selects[0];
                         if (other) {
@@ -516,11 +513,10 @@
                 menu.appendChild(item);
             });
 
-            // позиционирование
             selectEl.style.position = "relative";
             selectEl.appendChild(menu);
 
-            // toggle
+
             selectEl.setAttribute("role", "button");
             selectEl.setAttribute("tabindex", "0");
             selectEl.setAttribute("aria-expanded", "false");
@@ -545,7 +541,7 @@
                 }
             });
 
-            // закрытие по клику вне
+
             document.addEventListener("click", () => {
                 menu.style.display = "none";
                 selectEl.setAttribute("aria-expanded", "false");
@@ -555,31 +551,28 @@
         function setupCurrency() {
             if (!currencyBlock || !sendAmountInput || !receiveAmountEl) return;
 
-            // init values from DOM
             const fromCode = $(".quo-currency__input .quo-currency__select .quo-currency__code", currencyBlock);
             const allInputs = $$(".quo-currency__input", currencyBlock);
 
-            // первый селект = from, второй = to
             const selects = $$(".quo-currency__select", currencyBlock);
             if (selects[0]) buildDropdown(selects[0], "from");
             if (selects[1]) buildDropdown(selects[1], "to");
 
-            // amount input
+
             sendAmountInput.addEventListener("input", debounce(updateCurrencyUI, 80));
             sendAmountInput.addEventListener("blur", () => {
-                // нормализуем значение
                 const v = Number(sendAmountInput.value);
                 sendAmountInput.value = String(clamp(Number.isFinite(v) ? v : 0, 0, 1000000));
                 updateCurrencyUI();
             });
 
-            // кнопки tabs "Send Money / Track Money" — просто переключение состояния
+
             const tabs = $$(".quo-currency__tab", currencyBlock);
             tabs.forEach((tab) => {
                 on(tab, "click", () => {
                     tabs.forEach((t) => t.classList.remove("quo-currency__tab--active"));
                     tab.classList.add("quo-currency__tab--active");
-                    // небольшая логика
+
                     if (tab.textContent.toLowerCase().includes("track")) {
                         createToast("Track mode (demo) 📍");
                     } else {
@@ -588,12 +581,9 @@
                 });
             });
 
-            // initial calc
-            updateCurrencyUI();
 
-            // имитация “живого курса” — раз в 8 секунд слегка шевелим курсы
+            updateCurrencyUI();
             setInterval(() => {
-                // tiny random drift for non-USD
                 Object.keys(baseRates).forEach((k) => {
                     if (k === "USD") return;
                     const drift = (Math.random() - 0.5) * 0.006; // ±0.3%
@@ -603,7 +593,7 @@
             }, 8000);
         }
 
-        /* ---------- 8) Nav active highlight (просто классом) ---------- */
+
         function setupNavActive() {
             const sections = [
                 { id: ".hero-block", label: "Hero" },
@@ -636,8 +626,7 @@
 
                 navLinks.forEach((a) => a.classList.remove("is-active"));
                 if (best) {
-                    // для демо: подсветим ближайший пункт просто по индексу
-                    // (так как у ссылок нет href на секции)
+
                     const idx = clamp(sections.indexOf(best), 0, navLinks.length - 1);
                     navLinks[idx]?.classList.add("is-active");
                 }
@@ -647,7 +636,6 @@
             window.addEventListener("scroll", debounce(calcActive, 80), { passive: true });
         }
 
-        /* ---------- init ---------- */
         document.addEventListener("DOMContentLoaded", () => {
             setupHeaderScroll();
             setupSmoothAnchors();
